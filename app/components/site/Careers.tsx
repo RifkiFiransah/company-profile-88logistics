@@ -89,12 +89,13 @@ const JOBS: Job[] = [
     dept: "Operasional",
     location: "Kuningan, Jawa Barat",
     type: "Full-time",
-    desc: "Mengoperasikan armada berpendingin untuk distribusi cold chain lintas kota.",
+    desc: "Mengoperasikan armada dengan box pendingin untuk distribusi cold chain lintas kota.",
     requirements: [
-      "Pria, usia maks. 40 tahun",
+      "Pria, usia maks. 45 tahun",
       "Memiliki SIM B1 / B2 Umum aktif",
-      "Pengalaman min. 2 tahun sebagai driver truk",
-      "Sehat jasmani & rohani, tidak buta warna",
+      "Berpengalaman sebagai driver truk minimal 1 tahun ",
+      "Memahami rute pengiriman dalam dan luar kota",
+      "Sehat jasmani & rohani",
     ],
     responsibilities: [
       "Mengantar produk sesuai jadwal & rute",
