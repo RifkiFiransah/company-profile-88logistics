@@ -8,16 +8,16 @@ git add .
 git commit -m "Commit otomatis pada $datetime"
 
 # Push ke origin rifki
-git push origin rifki
+# git push origin rifki
 
 # Pindah ke main dan merge
-git checkout main
-git pull origin main
-git merge rifki
+# git checkout main
+# git pull origin main
+# git merge rifki
 git push origin main
 
 # Balik lagi ke rifki dan update dari main
-git checkout rifki
-git pull origin main
+# git checkout rifki
+# git pull origin main
 
 echo "✅ Commit dan merge selesai! [$datetime]"
