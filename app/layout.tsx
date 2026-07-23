@@ -21,9 +21,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "PT. Delapan Delapan Logistics",
+    url: "https://company.delapandelapanlogistics.com",
+    logo: "https://company.delapandelapanlogistics.com/favicon.ico",
+  };
+
   return (
     <html lang="id" className={`${inter.variable} ${montserrat.variable}`}>
       <body className="min-h-screen bg-linear-to-b from-blue-50 to-white font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <AOSInit />
         {children}
         <Toaster position="top-center" richColors />
