@@ -1,0 +1,13 @@
+services:
+  simba-web:
+    build: .
+    container_name: company-container
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    networks:
+      - deploy_network
+
+networks:
+  deploy_network:
+    driver: bridge
