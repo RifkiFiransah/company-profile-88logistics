@@ -11,6 +11,17 @@ const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-heading" }
 export const metadata: Metadata = {
   title: "PT. Delapan Delapan Logistics — Integrated Cold Chain Logistics",
   description: "Solusi transportasi, distribusi, dan cold storage terpercaya",
+  keywords: [
+    "88 logistics",
+    "delapan delapan logistics",
+    "logistik 88",
+    "88logistics",
+    "PT. Delapan Delapan Logistics",
+    "PT 88 logistics",
+    "Logistics Indonesia",
+    "Logistics Jawa Barat",
+    "Logistics Kuningan",
+  ],
   icons: {
     icon: "/img/delapanlogo.ico", // Pastikan file logo di public/favicon.ico
   },
@@ -27,6 +38,16 @@ export default function RootLayout({
     name: "PT. Delapan Delapan Logistics",
     url: "https://company.delapandelapanlogistics.com",
     logo: "https://company.delapandelapanlogistics.com/favicon.ico",
+    keywords: [
+      "88 logistics",
+      "delapan delapan logistics",
+      "logistik 88",
+      "88logistics",
+      "PT 88 logistics",
+      "Logistics Indonesia",
+      "Logistics Jawa Barat",
+      "Logistics Kuningan",
+    ],
   };
 
   return (
