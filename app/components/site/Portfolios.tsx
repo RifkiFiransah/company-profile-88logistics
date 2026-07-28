@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 const PORTFOLIOS = [
   { title: "Distribusi Jagung Impor EX Brazil & Argentina", img: "/img/backgrounds/11.png" },
@@ -48,7 +49,9 @@ const PORTFOLIOS = [
   },
 ];
 
-export function Portfolios() {
+export function Portfolios({ showAll = false }) {
+  const displayedPortfolios = showAll ? PORTFOLIOS : PORTFOLIOS.slice(0, 6);
+
   return (
     <section id="portofolio" className="relative py-20 overflow-hidden" data-aos="fade-up">
       {/* Background Ornaments */}
@@ -63,7 +66,7 @@ export function Portfolios() {
           <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-orange-500" />
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {PORTFOLIOS.map((p, i) => (
+          {displayedPortfolios.map((p, i) => (
             <div
               key={i}
               className="group bg-white/80 backdrop-blur-sm p-4 border border-white/50 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 overflow-hidden"
@@ -88,6 +91,16 @@ export function Portfolios() {
             </div>
           ))}
         </div>
+        {!showAll && (
+          <div className="text-center mt-12">
+            <Link
+              href="/portfolios"
+              className="inline-block px-8 py-3 bg-blue-900 text-white rounded-full hover:bg-blue-800 transition-colors"
+            >
+              Lihat Semua Portofolio
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

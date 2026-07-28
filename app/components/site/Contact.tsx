@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,9 @@ const contactArmada = "/img/backgrounds/kantor88.png";
 
 export function Contact() {
   const [loading, setLoading] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const backgroundOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0.7]);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,14 +29,19 @@ export function Contact() {
   return (
     <section id="kontak" className="relative overflow-hidden">
       <div className="absolute inset-0">
-        <img
-          src={contactArmada}
-          alt=""
-          width={1600}
-          height={900}
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
+        <motion.div
+          style={{ scale: backgroundScale, opacity: backgroundOpacity }}
+          className="h-full w-full"
+        >
+          <img
+            src={contactArmada}
+            alt=""
+            width={1600}
+            height={900}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-linear-to-br from-primary-dark/95 via-primary/85 to-primary-dark/95" />
       </div>
 

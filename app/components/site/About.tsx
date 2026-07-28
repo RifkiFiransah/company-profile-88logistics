@@ -23,7 +23,10 @@ const TiltCard = ({ children }: { children: React.ReactNode }) => {
   return (
     <motion.div
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}
+      onMouseLeave={() => {
+        mouseX.set(0);
+        mouseY.set(0);
+      }}
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
       className="relative"
     >
@@ -50,7 +53,10 @@ export function About() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div className="relative">
             <TiltCard>
-              <div className="relative z-10 overflow-hidden rounded-4xl shadow-2xl" style={{ transform: "translateZ(20px)" }}>
+              <div
+                className="relative z-10 overflow-hidden rounded-4xl shadow-2xl"
+                style={{ transform: "translateZ(20px)" }}
+              >
                 <img
                   src={teams}
                   alt="Tim PT. Delapan Delapan Logistics"
@@ -60,8 +66,14 @@ export function About() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -right-6 -z-10 h-full w-full rounded-4xl border-2 border-orange-500" style={{ transform: "translateZ(-10px)" }} />
-              <div className="absolute -top-6 -left-6 -z-10 h-full w-full rounded-4xl bg-blue-900" style={{ transform: "translateZ(-20px)" }} />
+              <div
+                className="absolute -bottom-6 -right-6 -z-10 h-full w-full rounded-4xl border-2 border-orange-500"
+                style={{ transform: "translateZ(-10px)" }}
+              />
+              <div
+                className="absolute -top-6 -left-6 -z-10 h-full w-full rounded-4xl bg-blue-900"
+                style={{ transform: "translateZ(-20px)" }}
+              />
             </TiltCard>
           </div>
 
@@ -107,7 +119,7 @@ export function About() {
               asChild
               className="mt-8 bg-blue-900 text-white hover:bg-blue-800 px-8 py-6 text-lg transition-all hover:translate-x-2"
             >
-              <a href="#layanan">
+              <a href="/layanan">
                 Lihat Layanan Kami <ArrowRightCircle className="ml-2 h-5 w-5" />
               </a>
             </Button>

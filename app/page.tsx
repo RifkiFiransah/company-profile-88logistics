@@ -22,10 +22,10 @@ export default function Home() {
         <Hero />
         <Stats />
         <About />
-        <VisionMission />
-        <Commitment />
+        {/* <VisionMission /> */}
+        {/* <Commitment /> */}
         <Services />
-        <Fleet />
+        {/* <Fleet /> */}
         <Features />
         <Portfolios />
         <Partners />
