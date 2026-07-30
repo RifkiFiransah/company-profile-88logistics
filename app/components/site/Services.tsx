@@ -1,13 +1,22 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { SectionHeading } from "./SectionHeading";
+import { Reveal } from "./Reveal";
+import { GeometricBackground } from "./GeometricBackground";
+
+const svcProject = "/img/backgrounds/salur.png";
+const svcTransport = "/img/backgrounds/1.png";
+const svc3pl = "/img/illustrations/warehouse.png";
+const svcCold = "/img/illustrations/ac.png";
+const svcWarehouse = "/img/illustrations/cstorage.png";
 
 const TiltCard = ({ children }: { children: React.ReactNode }) => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const springConfig = { damping: 25, stiffness: 150 };
-  const rotateX = useSpring(useTransform(mouseY, [-300, 300], [10, -10]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-300, 300], [-10, 10]), springConfig);
+  const rotateX = useSpring(useTransform(mouseY, [-300, 300], [5, -5]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-300, 300], [-5, 5]), springConfig);
 
   function handleMouseMove(e: React.MouseEvent) {
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -30,81 +39,73 @@ const TiltCard = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-const SERVICES = [
+const services = [
   {
     title: "Project Logistics",
-    desc: "Freight forwarding & penanganan proyek: perencanaan, pengangkutan darat/laut/udara, validasi & bongkar muat.",
-    img: "/img/backgrounds/16.png",
+    image: svcProject,
+    desc: "Penanganan kargo proyek dan alat berat dengan perencanaan rute serta perizinan menyeluruh.",
   },
   {
     title: "Transportasi Darat",
-    desc: "Pengangkutan kargo darat untuk kebutuhan umum dan proyek dengan standar keamanan tinggi.",
-    img: "/img/illustrations/TRONTON.png",
+    image: svcTransport,
+    desc: "Pengiriman antar kota dan antar pulau dengan armada beragam kapasitas dan pemantauan GPS.",
   },
   {
     title: "Third Party Logistics (3PL)",
-    desc: "Solusi logistik terintegrasi mulai dari freight forwarding hingga pengiriman pintu ke pintu.",
-    img: "/img/backgrounds/loginbg.jpg",
+    image: svc3pl,
+    desc: "Outsourcing rantai pasok lengkap mulai dari inbound, penyimpanan, hingga distribusi akhir.",
   },
   {
     title: "Cold Logistics",
-    desc: "Spesialisasi penyimpanan dan transportasi berpendingin untuk menjaga kesegaran produk.",
-    img: "/img/illustrations/ac.png",
+    image: svcCold,
+    desc: "Cold storage dan reefer truck dengan pengendalian suhu hingga -20°C.",
   },
   {
     title: "Warehouse Logistics",
-    desc: "Manajemen inventaris, otomatisasi teknologi, dan optimalisasi layout gudang yang efisien.",
-    img: "/img/illustrations/cstorage.png",
+    image: svcWarehouse,
+    desc: "Gudang modern dengan sistem racking, manajemen inventori, dan pengawasan 24 jam.",
   },
 ];
 
 export function Services() {
   return (
-    <section id="layanan" className="relative py-20 overflow-hidden" data-aos="fade-up">
-      {/* Background Ornaments */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-200/30 rounded-full blur-[120px]" />
-      </div>
-      {/* <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-50 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-0 -left-20 w-96 h-96 bg-orange-50 rounded-full blur-[120px] -z-10" /> */}
+    <section id="layanan" className="relative isolate overflow-hidden bg-surface py-24">
+      <GeometricBackground variant="section" className="opacity-40" />
+      <div className="relative mx-auto max-w-6xl px-5">
+        <SectionHeading
+          title="Layanan Kami"
+          subtitle="Lima lini layanan yang saling terhubung untuk menjaga rantai pasok Anda bergerak tanpa henti."
+        />
 
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-2xl text-center mb-16"
-        >
-          <h2 className="font-heading text-3xl font-extrabold text-blue-900 md:text-4xl">
-            LAYANAN KAMI
-          </h2>
-          <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-orange-500" />
-        </motion.div>
-
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 justify-center perspective-[1000px]">
-          {SERVICES.map((s, idx) => (
-            <TiltCard key={idx}>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group relative h-80 overflow-hidden rounded-3xl"
-                style={{ transform: "translateZ(30px)" }}
-              >
-                <img
-                  src={s.img}
-                  alt={s.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-blue-900/40 transition-colors duration-300 group-hover:bg-blue-900/60" />
-                <div className="absolute inset-0 flex flex-col justify-end p-8 text-white">
-                  <h3 className="font-heading text-2xl font-bold uppercase">{s.title}</h3>
-                  <p className="mt-2 text-sm text-gray-200 line-clamp-3">{s.desc}</p>
-                </div>
-              </motion.div>
-            </TiltCard>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s, i) => (
+            <Reveal key={s.title} delay={i * 110}>
+              <TiltCard>
+                <article
+                  className="group relative h-64 overflow-hidden rounded-2xl shadow-lg transition-all duration-500 hover:shadow-2xl hover:shadow-primary/25"
+                  style={{ transform: "translateZ(30px)" }}
+                >
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-1400 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-brand-deep via-brand-deep/55 to-transparent transition-opacity duration-500 group-hover:from-brand-deep group-hover:via-brand-deep/75" />
+                  <span className="absolute right-4 top-4 rounded-lg bg-accent px-2.5 py-1 text-[0.65rem] font-extrabold text-accent-foreground opacity-0 transition-all duration-500 group-hover:opacity-100">
+                    0{i + 1}
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <h3 className="text-lg font-extrabold uppercase tracking-wide text-primary-foreground">
+                      {s.title}
+                    </h3>
+                    <span className="mt-2 block h-0.5 w-8 bg-accent transition-all duration-500 group-hover:w-16" />
+                    <p className="mt-2 max-h-0 overflow-hidden text-sm leading-relaxed text-primary-foreground/85 opacity-0 transition-all duration-500 group-hover:max-h-32 group-hover:opacity-100">
+                      {s.desc}
+                    </p>
+                  </div>
+                </article>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,84 +1,83 @@
 "use client";
 
-import { motion, useSpring, useTransform, useInView } from "framer-motion";
-import { useRef, useEffect } from "react";
-import { BackgroundOrnaments } from "./BackgroundOrnaments";
+import { useCountUp } from "@/hooks/use-reveal";
+import { GeometricBackground } from "./GeometricBackground";
+import { SectionHeading } from "./SectionHeading";
+import { Reveal } from "./Reveal";
 
-const MAIN_STATS = [
-  { value: "1", label: "Kantor Pusat" },
-  { value: "7+", label: "Kantor Cabang" },
-  { value: "290+", label: "Armada" },
-  { value: "99+", label: "Mitra Bisnis" },
-];
-
-const HIGHLIGHTS = [
-  { title: "Total Pengiriman 2026", value: "81466968", unit: "Ton" },
-  { title: "Kapasitas Cold Storage", value: "11500", unit: "Ton" },
-  { title: "Distribusi Bulan Ini", value: "8500000", unit: "Ton" },
-];
-
-function Counter({ value, unit = "" }: { value: string; unit?: string }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-  const spring = useSpring(0, { duration: 5000, bounce: 0 });
-  const display = useTransform(spring, (current) => Math.floor(current).toLocaleString());
-
-  useEffect(() => {
-    if (isInView) {
-      spring.set(parseInt(value));
-    }
-  }, [isInView, value, spring]);
-
+function Counter({
+  value,
+  suffix = "",
+  locale = false,
+}: {
+  value: number;
+  suffix?: string;
+  locale?: boolean;
+}) {
+  const { ref, value: current } = useCountUp(value);
   return (
     <span ref={ref}>
-      <motion.span>{display}</motion.span>
-      {unit && <span className="ml-1 text-base">{unit}</span>}
+      {locale ? current.toLocaleString("id-ID") : current}
+      {suffix}
     </span>
   );
 }
 
+const pillars = [
+  { value: 1, suffix: "", label: "Kantor Pusat" },
+  { value: 7, suffix: "+", label: "Kantor Cabang" },
+  { value: 290, suffix: "+", label: "Armada" },
+  { value: 99, suffix: "+", label: "Mitra Kerja" },
+];
+
+const volumes = [
+  { label: "Total Tonase Diantar", value: 81466968, unit: "Kg" },
+  { label: "Pengiriman Diselesaikan", value: 11500, unit: "Trip" },
+  { label: "Kapasitas Gudang", value: 8500000, unit: "Kg" },
+];
+
 export function Stats() {
   return (
-    <section className="relative py-20 overflow-hidden" data-aos="fade-up">
-      {/* <BackgroundOrnaments /> */}
+    <section className="relative isolate overflow-hidden bg-surface py-20">
+      <GeometricBackground className="opacity-70" />
 
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-8 text-center">
-          <h2 className="font-heading text-4xl font-extrabold text-blue-900 tracking-tight">
-            SEKILAS 88 LOGISTICS
-          </h2>
-          <div className="mx-auto mt-4 h-1 w-20 bg-orange-500 rounded-full" />
-        </div>
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionHeading title="Sekilas 88 Logistics" />
 
-        <div className="mb-8 rounded-3xl bg-blue-900 backdrop-blur-xl px-8 py-12 shadow-2xl border border-white/10">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {MAIN_STATS.map((s) => (
-              <div key={s.label} className="text-center text-white">
-                <div className="font-heading text-4xl font-extrabold">
-                  <Counter value={s.value} />
-                  {s.value.includes("+") && "+"}
-                </div>
-                <div className="mt-2 text-sm font-semibold uppercase tracking-wider opacity-90">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {HIGHLIGHTS.map((h) => (
+        <Reveal
+          delay={120}
+          className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-primary-foreground/15 shadow-2xl shadow-primary/25 md:grid-cols-4"
+        >
+          {pillars.map((p) => (
             <div
-              key={h.title}
-              className="rounded-3xl bg-orange-500 backdrop-blur-xl p-8 text-center shadow-sm border border-white/50"
+              key={p.label}
+              className="group bg-primary px-6 py-8 text-center transition-colors duration-300 hover:bg-brand-deep"
             >
-              <div className="font-heading text-sm font-bold uppercase tracking-wider text-white">
-                {h.title}
-              </div>
-              <div className="mt-3 font-heading text-3xl font-extrabold text-white">
-                <Counter value={h.value} unit={h.unit} />
-              </div>
+              <span className="block text-3xl font-extrabold text-primary-foreground sm:text-4xl">
+                <Counter value={p.value} suffix={p.suffix} />
+              </span>
+              <span className="mt-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/70">
+                {p.label}
+              </span>
+              <span className="mx-auto mt-3 block h-0.5 w-0 bg-accent transition-all duration-500 group-hover:w-10" />
             </div>
+          ))}
+        </Reveal>
+
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
+          {volumes.map((v, i) => (
+            <Reveal key={v.label} delay={180 + i * 110}>
+              <div className="group relative overflow-hidden rounded-2xl bg-accent px-6 py-6 text-center shadow-lg shadow-accent/25 transition-transform duration-300 hover:-translate-y-1.5">
+                <span className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent-foreground/10 transition-transform duration-500 group-hover:scale-150" />
+                <span className="relative block text-[0.7rem] font-bold uppercase tracking-[0.18em] text-accent-foreground/80">
+                  {v.label}
+                </span>
+                <span className="relative mt-2 block text-2xl font-extrabold text-accent-foreground sm:text-3xl">
+                  <Counter value={v.value} locale />
+                  <span className="ml-1 text-sm font-bold">{v.unit}</span>
+                </span>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

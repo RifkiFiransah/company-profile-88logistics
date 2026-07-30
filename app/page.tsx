@@ -24,9 +24,9 @@ export default function Home() {
         <About />
         {/* <VisionMission /> */}
         {/* <Commitment /> */}
-        <Services />
-        {/* <Fleet /> */}
         <Features />
+        <Services />
+        <Fleet />
         <Portfolios />
         <Partners />
         <Testimonials />

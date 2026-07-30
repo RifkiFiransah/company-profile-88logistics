@@ -1,130 +1,118 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useState, useEffect } from "react";
 import { Star } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
+import { SectionHeading } from "./SectionHeading";
+import { GeometricBackground } from "./GeometricBackground";
+import { cn } from "@/lib/utils";
 
-const TiltCard = ({ children }: { children: React.ReactNode }) => {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springConfig = { damping: 25, stiffness: 150 };
-  const rotateX = useSpring(useTransform(mouseY, [-300, 300], [10, -10]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-300, 300], [-10, 10]), springConfig);
-
-  function handleMouseMove(e: React.MouseEvent) {
-    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left - rect.width / 2);
-    mouseY.set(e.clientY - rect.top - rect.height / 2);
-  }
-
-  return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        mouseX.set(0);
-        mouseY.set(0);
-      }}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      className="h-full"
-    >
-      {children}
-    </motion.div>
-  );
-};
-
-const ITEMS = [
+const testimonials = [
   {
     name: "Operational Manager",
-    role: "PT. BGR",
+    company: "PT. BGR",
     quote: "Distribusi beras tepat waktu dan sangat profesional dalam penanganan.",
     initial: "B",
   },
   {
     name: "Supply Chain Head",
-    role: "Bulog",
+    company: "Bulog",
     quote: "Sistem tracking real-time mereka sangat membantu koordinasi di lapangan.",
     initial: "BL",
   },
   {
     name: "Logistics Manager",
-    role: "Pos Indonesia",
+    company: "Pos Indonesia",
     quote: "Layanan logistik yang sangat handal dan efisien untuk operasional kami.",
     initial: "PI",
   },
   {
     name: "Project Director",
-    role: "BPBD",
+    company: "BPBD",
     quote: "Respon cepat dan komitmen tinggi dalam mendukung tugas kemanusiaan.",
     initial: "BP",
   },
   {
     name: "Operations Head",
-    role: "PT. Wonokoyo",
+    company: "PT. Wonokoyo",
     quote: "Mitra logistik yang dapat diandalkan untuk menjaga kualitas produk kami.",
     initial: "W",
   },
   {
     name: "Finance Manager",
-    role: "PT. Sido Agung",
+    company: "PT. Sido Agung",
     quote: "Proses administrasi dan operasional sangat transparan dan efisien.",
     initial: "SA",
   },
 ];
 
 export function Testimonials() {
-  return (
-    <section className="relative py-20 overflow-hidden" data-aos="fade-up">
-      {/* Background Ornaments */}
-      <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-50 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-0 -left-20 w-96 h-96 bg-orange-50 rounded-full blur-[120px] -z-10" />
+  const [active, setActive] = useState(0);
 
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="font-heading text-3xl font-extrabold text-blue-900 md:text-4xl">
-            APA KATA KLIEN KAMI
-          </h2>
-          <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-orange-500" />
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % Math.ceil(testimonials.length / 3));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <section className="relative isolate overflow-hidden bg-surface py-24">
+      <GeometricBackground variant="section" className="opacity-40" />
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionHeading title="Apa Kata Klien Kami" />
+
+        <div className="mt-12 overflow-hidden">
+          <div
+            className="relative flex transition-all duration-700 ease-in-out"
+            style={{ transform: `translateX(-${active * 100}%)` }}
+          >
+            {Array.from({ length: Math.ceil(testimonials.length / 3) }).map((_, slideIdx) => (
+              <div key={slideIdx} className="grid grid-cols-1 md:grid-cols-3 gap-6 min-w-full">
+                {testimonials.slice(slideIdx * 3, slideIdx * 3 + 3).map((t, i) => (
+                  <div
+                    key={i}
+                    className="flex flex-col rounded-2xl border border-border bg-card p-8 shadow-sm"
+                  >
+                    <div className="flex gap-1 mb-6">
+                      {Array.from({ length: 5 }).map((_, s) => (
+                        <Star key={s} className="h-4 w-4 fill-accent text-accent" />
+                      ))}
+                    </div>
+                    <blockquote className="grow text-sm leading-relaxed text-muted-foreground italic">
+                      &ldquo;{t.quote}&rdquo;
+                    </blockquote>
+                    <div className="mt-8 border-t border-border pt-6 flex items-center gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-extrabold text-white">
+                        {t.initial}
+                      </div>
+                      <div className="min-w-0">
+                        <span className="block truncate text-sm font-extrabold text-brand">
+                          {t.name}
+                        </span>
+                        <span className="block truncate text-xs text-muted-foreground">
+                          {t.company}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
-        <Swiper
-          modules={[Autoplay, Pagination]}
-          spaceBetween={30}
-          slidesPerView={1}
-          pagination={{ clickable: true }}
-          autoplay={{ delay: 3000 }}
-          breakpoints={{ 768: { slidesPerView: 3 } }}
-          className="pb-12 perspective-[1000px]"
-        >
-          {ITEMS.map((t, i) => (
-            <SwiperSlide key={i}>
-              <TiltCard>
-                <div
-                  className="bg-white p-8 shadow-sm border border-gray-100 h-full mb-12"
-                  style={{ transform: "translateZ(30px)" }}
-                >
-                  <div className="flex gap-1 text-orange-500 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-orange-500" />
-                    ))}
-                  </div>
-                  <blockquote className="text-gray-600 italic">"{t.quote}"</blockquote>
-                  <div className="mt-6 flex items-center gap-3 border-t pt-4">
-                    <div className="h-10 w-10 flex items-center justify-center rounded-full bg-blue-900 text-white font-bold">
-                      {t.initial}
-                    </div>
-                    <div>
-                      <div className="font-bold text-blue-900 text-sm">{t.name}</div>
-                      <div className="text-xs text-gray-500">{t.role}</div>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            </SwiperSlide>
+        <div className="mt-10 flex justify-center gap-2">
+          {Array.from({ length: Math.ceil(testimonials.length / 3) }).map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActive(i)}
+              className={cn(
+                "h-2 w-2 rounded-full transition-all duration-300",
+                i === active ? "w-6 bg-accent" : "bg-primary/25",
+              )}
+            />
           ))}
-        </Swiper>
+        </div>
       </div>
     </section>
   );

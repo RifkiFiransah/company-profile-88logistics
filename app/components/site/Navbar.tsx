@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
-import { Logo } from "./Logo";
+import { useEffect, useState } from "react";
+import { Menu, X, Boxes } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Logo } from "@/components/site/Logo";
 
-const NAV = [
+const links = [
   { label: "Beranda", href: "/" },
   { label: "Tentang Kami", href: "/tentang-kami" },
   { label: "Layanan", href: "/layanan" },
@@ -17,83 +15,67 @@ const NAV = [
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all ${
-        scrolled ? "bg-background/95 shadow-sm backdrop-blur" : "bg-background/80 backdrop-blur"
-      }`}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        scrolled
+          ? "border-b border-border/70 bg-background/85 py-2 shadow-sm backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent py-4",
+      )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
-        <Link href="/" aria-label="Beranda">
-          <Logo />
-        </Link>
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5">
+        <a href="/" className="group">
+          <Logo variant="dark" />
+        </a>
 
-          <nav className="hidden items-center gap-8 lg:flex">
-            {NAV.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`text-sm font-medium transition-colors hover:text-primary ${
-                    isActive ? "text-primary" : "text-foreground/80"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+        <ul className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className={cn(
+                  "relative rounded-full px-3.5 py-2 text-sm font-semibold transition-colors after:absolute after:bottom-1 after:left-3.5 after:h-0.5 after:bg-accent after:transition-all after:duration-300",
+                  pathname === l.href
+                    ? "text-primary after:w-[calc(100%-1.75rem)]"
+                    : "text-foreground/75 hover:text-primary after:w-0 hover:after:w-[calc(100%-1.75rem)]",
+                )}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-        <div className="flex items-center gap-3">
-          <Button
-            asChild
-            className="hidden bg-accent text-accent-foreground hover:bg-accent/90 md:inline-flex"
+        <div className="flex items-center gap-2">
+          <a
+            href="/kontak"
+            className="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/35 sm:inline-flex"
           >
-            <Link href="/kontak">
-              Hubungi Kami <Mail className="ml-1 h-4 w-4" />
-            </Link>
-          </Button>
-
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Buka menu">
-                <Menu className="h-6 w-6" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-72">
-              <SheetTitle className="sr-only">Menu Navigasi</SheetTitle>
-              <div className="mt-8 flex flex-col gap-1">
-                {NAV.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="rounded-md px-3 py-3 text-base font-medium text-foreground hover:bg-secondary"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                <Button
-                  asChild
-                  className="mt-4 bg-accent text-accent-foreground hover:bg-accent/90"
-                >
-                  <Link href="/kontak">Hubungi Kami</Link>
-                </Button>
-              </div>
-            </SheetContent>
-          </Sheet>
+            Hubungi Kami
+          </a>
+          <button
+            type="button"
+            aria-label={open ? "Tutup menu" : "Buka menu"}
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border text-foreground lg:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-      </div>
+      </nav>
+      {/* ... mobile menu ... */}
     </header>
   );
 }

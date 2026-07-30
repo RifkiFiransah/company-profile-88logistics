@@ -1,95 +1,87 @@
-"use client";
+import { Boxes, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 
-import { Facebook, Instagram, Linkedin, Youtube, Twitter, MapPin } from "lucide-react";
-import { Logo } from "./Logo";
+const socials = [Instagram, Facebook, Linkedin, Youtube];
+import { Logo } from "@/components/site/Logo";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-primary-dark text-white/85">
-      {/* Decorative overlay */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 70% 60%, white 1px, transparent 1px)",
-          backgroundSize: "40px 40px, 60px 60px",
-        }}
-      />
+    <footer className="relative overflow-hidden bg-primary py-14 text-primary-foreground">
+      <div className="geo-grid pointer-events-none absolute inset-0 animate-grid-pan opacity-15 invert" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-          {/* Left: Terhubung dengan Kami */}
-          <div>
-            <Logo variant="light" />
-            <h3 className="mt-6 font-heading text-3xl font-extrabold text-white md:text-4xl">
-              Terhubung Dengan Kami
-            </h3>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              {[
-                { Icon: Twitter, label: "Twitter" },
-                { Icon: Instagram, label: "Instagram" },
-                { Icon: Linkedin, label: "LinkedIn" },
-                { Icon: Youtube, label: "YouTube" },
-                { Icon: Facebook, label: "Facebook" },
-              ].map(({ Icon, label }) => (
-                <a
-                  key={label}
-                  href="#"
-                  aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/15 transition-all hover:scale-110 hover:bg-accent hover:ring-accent"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-
-            <p className="mt-6 max-w-md text-sm leading-relaxed">
-              Jadilah bagian dari jaringan logistik nasional yang menghubungkan bisnis Anda ke
-              seluruh penjuru Indonesia dengan aman, cepat, dan terpercaya.
-            </p>
-          </div>
-
-          {/* Right: Kantor Kami */}
-          <div className="md:pl-8">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
-                <MapPin className="h-5 w-5" />
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2">
+        <div>
+          <div className="flex items-center gap-2.5">
+            {/* <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+              <Boxes className="h-5 w-5" />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-sm font-extrabold tracking-tight">
+                PT DELAPAN DELAPAN
               </span>
-              <h4 className="font-heading text-2xl font-extrabold text-white">Kantor Kami</h4>
-            </div>
-            <p className="mt-5 text-sm leading-relaxed text-white/80">
-              PT. Delapan Delapan Logistics — Kantor Pusat <br />
-              Jl. Pamas, Sidaraja, Kec. Ciawigebang, <br />
-              Kabupaten Kuningan, Jawa Barat, 45591
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-white/80">
-              Tel: (+62) 823-4127-6658 <br />
-              Email: delapandelapanlogistics@gmail.com
-            </p>
+              <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-accent">
+                Logistics
+              </span>
+            </span> */}
+            <a href="/" className="group">
+              <Logo variant="dark" />
+            </a>
+          </div>
+          <h3 className="mt-6 text-xl font-extrabold">Terhubung Dengan Kami</h3>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-primary-foreground/70">
+            Penyedia jasa logistik terintegrasi untuk distribusi darat, pergudangan, dan rantai
+            dingin di seluruh Indonesia.
+          </p>
+          <div className="mt-5 flex gap-2.5">
+            {socials.map((Icon, i) => (
+              <a
+                key={i}
+                href="#beranda"
+                aria-label="Media sosial 88 Logistics"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary-foreground/25 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:text-accent-foreground"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Bottom nav */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 border-t border-white/10 pt-8 text-sm font-medium text-white/85">
-          {[
-            ["Tentang Kami", "#tentang"],
-            ["Layanan", "#layanan"],
-            ["Armada", "#armada"],
-            ["Mitra", "#mitra"],
-            ["Karir", "#karir"],
-            ["Kontak", "#kontak"],
-          ].map(([label, href]) => (
-            <a key={label} href={href} className="transition-colors hover:text-accent">
-              {label}
-            </a>
-          ))}
+        <div className="md:justify-self-end">
+          <h4 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-widest text-accent">
+            {/* <span className="h-1.5 w-1.5 rounded-full bg-accent" /> */}
+            Kantor Kami
+          </h4>
+          <address className="mt-4 space-y-1.5 text-sm not-italic leading-relaxed text-primary-foreground/75">
+            <p>PT. Delapan Delapan Logistics &mdash; Kantor Pusat</p>
+            <p>Jl. Pamas, Sidaraja, Kec. Ciawigebang,</p>
+            <p>Kabupaten Kuningan, Jawa Barat 45591</p>
+            <p className="pt-2">Tel: (+62) 823-4127-6658</p>
+            <p>Email: delapandelapanlogistics@gmail.com</p>
+          </address>
         </div>
+      </div>
 
-        <div className="mt-8 text-center text-xs text-white/60">
-          © {new Date().getFullYear()} PT. Delapan Delapan Logistics. All Rights Reserved.
-        </div>
+      <div className="relative mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-primary-foreground/15 px-5 pt-6 text-xs text-primary-foreground/60">
+        <p>
+          &copy; {new Date().getFullYear()} PT Delapan Delapan Logistics. Seluruh hak cipta
+          dilindungi.
+        </p>
+        <nav className="flex gap-4">
+          <a href="#tentang" className="transition-colors hover:text-accent">
+            Tentang Kami
+          </a>
+          <a href="#layanan" className="transition-colors hover:text-accent">
+            Layanan
+          </a>
+          <a href="#portofolio" className="transition-colors hover:text-accent">
+            Portofolio
+          </a>
+          <a href="#mitra" className="transition-colors hover:text-accent">
+            Mitra
+          </a>
+          <a href="#karir" className="transition-colors hover:text-accent">
+            Karir
+          </a>
+        </nav>
       </div>
     </footer>
   );

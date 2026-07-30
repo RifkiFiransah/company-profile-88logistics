@@ -1,6 +1,8 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { GeometricBackground } from "./GeometricBackground";
+import { Reveal } from "./Reveal";
 
 const TiltCard = ({ children }: { children: React.ReactNode }) => {
   const mouseX = useMotionValue(0);
@@ -30,7 +32,15 @@ const TiltCard = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-const FLEET = [
+type FleetItem = {
+  img: string;
+  title: string;
+  capacity: string;
+  area: string;
+  feature: string;
+};
+
+const FLEET: FleetItem[] = [
   {
     img: "/img/cars/cdd.png",
     title: "Colt Diesel Double Standard",
@@ -63,59 +73,49 @@ const FLEET = [
 
 export function Fleet() {
   return (
-    <section id="armada" className="bg-white py-20">
+    <section id="armada" className="relative isolate overflow-hidden bg-surface py-24">
+      <GeometricBackground variant="section" className="opacity-40" />
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-2xl text-center mb-16"
-        >
-          <h2 className="font-heading text-3xl font-extrabold text-blue-900 md:text-4xl">
+        <div className="mx-auto max-w-2xl text-center mb-16">
+          <h2 className="font-heading text-3xl font-extrabold text-brand md:text-4xl tracking-tight">
             ARMADA KAMI
           </h2>
-          <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-orange-500" />
-        </motion.div>
+          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-accent" />
+        </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 perspective-[1000px]">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {FLEET.map((f, idx) => (
-            <TiltCard key={f.title}>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group border border-gray-100 bg-white p-6 shadow-sm transition-all hover:shadow-xl h-full"
-                style={{ transform: "translateZ(30px)" }}
-              >
-                <div className="aspect-4/3 overflow-hidden mb-6">
-                  <img
-                    src={f.img}
-                    alt={f.title}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                  />
+            <Reveal key={f.title} delay={idx * 110}>
+              <TiltCard>
+                <div
+                  className="group border border-border bg-card p-6 shadow-sm transition-all duration-500 hover:border-accent/40 hover:shadow-2xl hover:shadow-brand/10 h-full rounded-2xl"
+                  style={{ transform: "translateZ(30px)" }}
+                >
+                  <div className="aspect-4/3 overflow-hidden mb-6">
+                    <img
+                      src={f.img}
+                      alt={f.title}
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <h3 className="font-heading text-lg font-bold text-brand mb-4">{f.title}</h3>
+                  <dl className="space-y-2 text-sm text-muted-foreground">
+                    <div className="flex">
+                      <dt className="w-20">Kapasitas</dt>
+                      <dd className="font-medium text-foreground">: {f.capacity}</dd>
+                    </div>
+                    <div className="flex">
+                      <dt className="w-20">Area</dt>
+                      <dd className="font-medium text-foreground">: {f.area}</dd>
+                    </div>
+                    <div className="flex">
+                      <dt className="w-20">Fitur</dt>
+                      <dd className="font-medium text-foreground">: {f.feature}</dd>
+                    </div>
+                  </dl>
                 </div>
-                <h3 className="font-heading text-lg font-bold text-blue-900 mb-4">{f.title}</h3>
-                <dl className="space-y-2 text-sm text-gray-700">
-                  <div className="flex">
-                    <dt className="w-20 text-gray-500">Kapasitas</dt>
-                    <dd className="font-medium">: {f.capacity}</dd>
-                  </div>
-                  <div className="flex">
-                    <dt className="w-20 text-gray-500">Area</dt>
-                    <dd className="font-medium">: {f.area}</dd>
-                  </div>
-                  <div className="flex">
-                    <dt className="w-20 text-gray-500">Fitur</dt>
-                    <dd className="font-medium">: {f.feature}</dd>
-                  </div>
-                </dl>
-              </motion.div>
-            </TiltCard>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </div>

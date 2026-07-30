@@ -1,89 +1,61 @@
-"use client";
-
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Clock, ShieldCheck, Snowflake, UserCheck } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
+import { Reveal } from "./Reveal";
 
-const TiltCard = ({ children }: { children: React.ReactNode }) => {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springConfig = { damping: 25, stiffness: 150 };
-  const rotateX = useSpring(useTransform(mouseY, [-300, 300], [10, -10]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-300, 300], [-10, 10]), springConfig);
-
-  function handleMouseMove(e: React.MouseEvent) {
-    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left - rect.width / 2);
-    mouseY.set(e.clientY - rect.top - rect.height / 2);
-  }
-
-  return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        mouseX.set(0);
-        mouseY.set(0);
-      }}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      className="h-full"
-    >
-      {children}
-    </motion.div>
-  );
-};
-
-const FEATURES = [
+const items = [
   {
     icon: Clock,
     title: "Tepat Waktu",
-    desc: "Pengiriman sesuai jadwal dengan armada yang selalu siap kapan pun dibutuhkan.",
+    desc: "Perencanaan rute dan penjadwalan yang disiplin memastikan barang tiba sesuai komitmen.",
   },
   {
     icon: ShieldCheck,
     title: "Aman & Terpercaya",
-    desc: "Sistem monitoring dan SOP ketat untuk menjamin keamanan setiap barang.",
+    desc: "Seluruh kargo diasuransikan dan dipantau realtime dari titik muat hingga tujuan.",
   },
   {
     icon: Snowflake,
     title: "Cold Chain System",
-    desc: "Menjaga kualitas produk sensitif dengan teknologi pendingin modern.",
+    desc: "Rantai dingin tanpa putus dengan monitoring suhu otomatis dan pencatatan digital.",
   },
   {
     icon: UserCheck,
     title: "Profesional",
-    desc: "Tim berpengalaman dan terlatih di bidang logistik siap melayani Anda.",
+    desc: "Tim berpengalaman dan bersertifikasi siap mendampingi kebutuhan logistik Anda.",
   },
 ];
 
-import { BackgroundOrnaments } from "./BackgroundOrnaments";
-
 export function Features() {
   return (
-    <section id="keunggulan" className="relative py-20 overflow-hidden" data-aos="fade-up">
-      <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-50 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-0 -left-20 w-96 h-96 bg-orange-50 rounded-full blur-[120px] -z-10" />
+    <section className="relative overflow-hidden py-24">
+      <span className="pointer-events-none absolute right-[-10%] top-10 h-80 w-80 animate-drift rounded-full bg-accent/10 blur-3xl" />
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[8%] top-16 h-20 w-20 animate-float-slow text-primary/20"
+        viewBox="0 0 100 100"
+        fill="none"
+      >
+        <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" stroke="currentColor" strokeWidth="3" />
+      </svg>
 
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="font-heading text-3xl font-extrabold text-blue-900 md:text-4xl">
-            KEUNGGULAN KAMI
-          </h2>
-          <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-orange-500" />
-        </div>
+      <div className="relative mx-auto max-w-6xl px-5">
+        <SectionHeading
+          title="Keunggulan Kami"
+          subtitle="Empat alasan mengapa ratusan mitra mempercayakan distribusinya kepada kami."
+        />
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 perspective-[1000px]">
-          {FEATURES.map((f) => (
-            <TiltCard key={f.title}>
-              <div
-                className="bg-white/60 backdrop-blur-xl p-8 border border-white/50 rounded-3xl shadow-sm hover:shadow-lg transition-all h-full"
-                style={{ transform: "translateZ(30px)" }}
-              >
-                <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-orange-500 group-hover:text-white">
-                  <f.icon className="h-7 w-7" />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item, i) => (
+            <Reveal key={item.title} delay={i * 120}>
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-500 hover:-translate-y-2 hover:border-accent/40 hover:shadow-2xl hover:shadow-primary/15">
+                <span className="absolute inset-x-0 top-0 h-1 w-0 bg-accent transition-all duration-500 group-hover:w-full" />
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-primary/8 text-primary transition-all duration-500 group-hover:bg-accent group-hover:text-accent-foreground">
+                  <item.icon className="h-5.5 w-5.5" />
                 </span>
-                <h3 className="mt-6 font-heading text-xl font-bold text-blue-900">{f.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-blue-900/80">{f.desc}</p>
+                <h3 className="mt-5 text-base font-extrabold text-primary">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
               </div>
-            </TiltCard>
+            </Reveal>
           ))}
         </div>
       </div>

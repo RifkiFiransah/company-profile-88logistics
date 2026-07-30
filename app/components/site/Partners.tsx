@@ -1,5 +1,7 @@
 "use client";
 
+import { GeometricBackground } from "./GeometricBackground";
+
 const imagesRow1 = [
   "/img/clients/bgr.png",
   "/img/clients/BULOG.png",
@@ -24,13 +26,17 @@ const rows = [imagesRow1, imagesRow2];
 
 export function Partners() {
   return (
-    <section id="mitra" className="bg-white py-20" data-aos="fade-up">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
+    <section id="mitra" className="relative isolate overflow-hidden bg-surface py-24">
+      <GeometricBackground variant="section" className="opacity-40" />
+      <div className="relative mx-auto max-w-7xl px-4 md:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="font-heading text-3xl font-extrabold text-blue-900 md:text-4xl">
+          <h2 className="font-heading text-3xl font-extrabold text-brand md:text-4xl tracking-tight">
             MITRA KAMI
           </h2>
-          <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-orange-500" />
+          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-accent" />
+          <p className="mt-4 text-muted-foreground">
+            Dipercaya oleh perusahaan dan lembaga di berbagai sektor industri.
+          </p>
         </div>
 
         <div className="space-y-12">
@@ -52,7 +58,7 @@ export function Partners() {
                     key={`${rowIdx}-${i}`}
                     src={src}
                     alt="Mitra"
-                    className="h-16 w-auto shrink-0 object-contain grayscale transition-all duration-300 hover:grayscale-0"
+                    className="h-16 w-auto shrink-0 object-contain grayscale transition-all duration-300 hover:grayscale-0 hover:scale-105"
                     loading="lazy"
                   />
                 ))}
