@@ -73,8 +73,40 @@ const FLEET: FleetItem[] = [
 
 export function Fleet() {
   return (
-    <section id="armada" className="relative isolate overflow-hidden bg-surface py-24">
-      <GeometricBackground variant="section" className="opacity-40" />
+    <section id="armada" className="relative isolate overflow-hidden bg-background py-24">
+      <span className="pointer-events-none absolute right-[-10%] top-10 h-80 w-80 animate-drift rounded-full bg-accent/10 blur-3xl" />
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[8%] top-16 h-20 w-20 animate-float-slow text-primary/20"
+        viewBox="0 0 100 100"
+        fill="none"
+      >
+        <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" stroke="currentColor" strokeWidth="3" />
+      </svg>
+      {/* Floating geometry */}
+
+      <svg
+        className="absolute right-[12%] top-[20%] h-20 w-20 animate-float-mid text-accent/40"
+        viewBox="0 0 100 100"
+        fill="none"
+      >
+        <rect x="12" y="12" width="76" height="76" rx="16" stroke="currentColor" strokeWidth="4" />
+      </svg>
+      <svg
+        className="absolute bottom-[20%] left-[20%] h-28 w-28 animate-spin-slow text-primary/20"
+        viewBox="0 0 100 100"
+        fill="none"
+      >
+        <circle
+          cx="50"
+          cy="50"
+          r="44"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeDasharray="8 10"
+        />
+      </svg>
+
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="font-heading text-3xl font-extrabold text-brand md:text-4xl tracking-tight">

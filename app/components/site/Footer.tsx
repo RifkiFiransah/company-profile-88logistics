@@ -5,7 +5,7 @@ import { Logo } from "@/components/site/Logo";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-primary py-14 text-primary-foreground">
+    <footer className="relative overflow-hidden bg-brand-deep py-14 text-primary-foreground">
       <div className="geo-grid pointer-events-none absolute inset-0 animate-grid-pan opacity-15 invert" />
 
       <div className="relative mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2">

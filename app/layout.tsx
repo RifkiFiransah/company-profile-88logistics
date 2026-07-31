@@ -52,7 +52,7 @@ export default function RootLayout({
 
   return (
     <html lang="id" className={`${inter.variable} ${montserrat.variable}`}>
-      <body className="min-h-screen bg-linear-to-b from-blue-50 to-white font-sans antialiased">
+      <body className="min-h-screen bg-background font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

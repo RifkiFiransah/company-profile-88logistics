@@ -47,7 +47,7 @@ export function Hero() {
     <section
       id="beranda"
       ref={sectionRef}
-      className="relative isolate overflow-hidden bg-linear-to-b from-brand-soft/60 via-background to-background pb-24 pt-32 md:pb-32 md:pt-40"
+      className="relative isolate overflow-hidden bg-white pb-24 pt-32 md:pb-32 md:pt-40"
     >
       <div style={parallax(0.4)} className="absolute inset-0 -z-10">
         <GeometricBackground variant="hero" />

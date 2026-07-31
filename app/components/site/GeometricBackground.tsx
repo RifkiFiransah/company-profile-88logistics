@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   /** How loud the moving geometry is. */
-  variant?: "hero" | "section" | "dark";
+  variant?: "hero" | "section" | "dark" | "test";
   className?: string;
 };
 
@@ -14,6 +14,7 @@ type Props = {
 export function GeometricBackground({ variant = "section", className }: Props) {
   const dark = variant === "dark";
   const hero = variant === "hero";
+  const test = variant === "test";
 
   return (
     <div
@@ -23,7 +24,7 @@ export function GeometricBackground({ variant = "section", className }: Props) {
       <div
         className={cn(
           "geo-grid absolute inset-0 animate-grid-pan",
-          dark ? "opacity-25 invert" : hero ? "opacity-70" : "opacity-40",
+          dark ? "opacity-25 invert" : test ? "opacity-70" : "opacity-40",
         )}
         style={{
           maskImage: "radial-gradient(120% 90% at 50% 20%, black 0%, transparent 75%)",
@@ -31,14 +32,25 @@ export function GeometricBackground({ variant = "section", className }: Props) {
         }}
       />
 
-      <div className="absolute -left-24 top-[-10%] h-104 w-104 animate-drift rounded-full bg-primary/20 blur-3xl" />
+      {hero && (
+        <div className="absolute -left-24 top-[-10%] h-104 w-104 animate-drift rounded-full bg-primary/20 blur-3xl" />
+      )}
       <div
         className="absolute -right-20 top-1/3 h-88 w-88 animate-drift rounded-full bg-accent/20 blur-3xl"
         style={{ animationDelay: "-8s", animationDuration: "31s" }}
       />
       {hero && (
+        <>
+          <div
+            className="absolute bottom-[-18%] left-1/3 h-80 w-80 animate-drift rounded-full bg-primary/15 blur-3xl"
+            style={{ animationDelay: "-15s" }}
+          />
+        </>
+      )}
+
+      {test && (
         <div
-          className="absolute bottom-[-18%] left-1/3 h-80 w-80 animate-drift rounded-full bg-primary/15 blur-3xl"
+          className="absolute top-[-18%] left-1/3 h-80 w-80 animate-drift rounded-full bg-primary/15 blur-3xl"
           style={{ animationDelay: "-15s" }}
         />
       )}

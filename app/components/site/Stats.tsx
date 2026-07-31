@@ -38,8 +38,10 @@ const volumes = [
 
 export function Stats() {
   return (
-    <section className="relative isolate overflow-hidden bg-surface py-20">
-      <GeometricBackground className="opacity-70" />
+    <section className="relative isolate overflow-hidden bg-white pb-24 pt-32 md:pb-32 md:pt-40">
+      <span className="pointer-events-none absolute right-[-10%] top-10 h-80 w-80 animate-drift rounded-full bg-accent/10 blur-3xl" />
+
+      <GeometricBackground variant="test" />
 
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeading title="Sekilas 88 Logistics" />

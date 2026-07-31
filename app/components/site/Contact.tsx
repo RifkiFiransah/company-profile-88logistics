@@ -22,7 +22,10 @@ export function Contact() {
   };
 
   return (
-    <section id="kontak" className="relative isolate overflow-hidden bg-brand-deep py-24">
+    <section
+      id="kontak"
+      className="relative overflow-hidden bg-brand-deep py-28 text-primary-foreground"
+    >
       <GeometricBackground variant="dark" />
 
       <div className="relative mx-auto grid max-w-6xl items-start gap-12 px-5 lg:grid-cols-2">
