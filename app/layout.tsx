@@ -4,6 +4,7 @@ import "./globals.css";
 import "./styles.css";
 import { Toaster } from "@/components/ui/sonner";
 import { AOSInit } from "@/components/site/AOSInit";
+import { FAQButton } from "@/components/site/FAQButton";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-heading" });
@@ -59,6 +60,7 @@ export default function RootLayout({
         />
         <AOSInit />
         {children}
+        <FAQButton />
         <Toaster position="top-center" richColors />
       </body>
     </html>

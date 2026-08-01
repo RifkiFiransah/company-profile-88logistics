@@ -75,7 +75,28 @@ export function Navbar() {
           </button>
         </div>
       </nav>
-      {/* ... mobile menu ... */}
+      {open && (
+        <div className="absolute inset-x-0 top-full mt-2 border-b border-border/70 bg-background/95 p-5 shadow-lg backdrop-blur-xl lg:hidden">
+          <ul className="flex flex-col gap-2">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  className={cn(
+                    "block rounded-lg px-4 py-3 text-sm font-semibold transition-colors",
+                    pathname === l.href
+                      ? "bg-accent/10 text-primary"
+                      : "text-foreground/75 hover:bg-accent/10 hover:text-primary",
+                  )}
+                  onClick={() => setOpen(false)}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }
