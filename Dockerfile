@@ -15,10 +15,9 @@ RUN npm run build
 # Stage 2: Menyajikan aplikasi dengan Nginx
 FROM nginx:stable-alpine
 
-# PERBAIKAN: Diubah dari /usr/src/app/dist menjadi /app/dist agar sesuai dengan WORKDIR di atas
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /usr/src/app/dist /usr/share/nginx/html
 
-# Timpa konfigurasi default Nginx dengan konfigurasi baru kita
+# TAMBAHKAN BARIS INI: Timpa konfigurasi default Nginx dengan konfigurasi baru kita
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
