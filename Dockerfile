@@ -15,7 +15,7 @@ RUN npm run build
 # Stage 2: Menyajikan aplikasi dengan Nginx
 FROM nginx:stable-alpine
 
-COPY --from=build /usr/src/app/build /usr/share/nginx/html
+COPY --from=build /app/build /usr/share/nginx/html
 
 # TAMBAHKAN BARIS INI: Timpa konfigurasi default Nginx dengan konfigurasi baru kita
 COPY nginx.conf /etc/nginx/conf.d/default.conf
