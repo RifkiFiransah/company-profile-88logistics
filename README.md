@@ -1,14 +1,14 @@
-# 🚚 PT Delapan Delapan Logistics - Official Corporate Website
+# PT Delapan Delapan Logistics - Official Website
 
 Situs web resmi perusahaan untuk **PT Delapan Delapan Logistics**, penyedia solusi logistik terintegrasi di Indonesia.
 
-## 🛠️ Stack Teknologi
+## Stack Teknologi
 
 - **Framework:** [Next.js](https://nextjs.org/) (App Router)
 - **Styling:** Tailwind CSS
 - **Icons:** Lucide React
 
-## 📦 Pengembangan
+## Pengembangan
 
 ### Prasyarat
 
@@ -24,10 +24,10 @@ npm run dev
 
 Buka [http://localhost:3000](http://localhost:3000) untuk melihat pratinjau.
 
-## 📋 Struktur Data
+## Struktur Data
 
 Informasi perusahaan dikelola secara terpusat untuk memastikan konsistensi layanan. Pastikan setiap penambahan fitur baru tetap mengikuti standar dokumentasi perusahaan.
 
-## 🌐 Lisensi
+## Lisensi
 
 Properti dari PT Delapan Delapan Logistics.
