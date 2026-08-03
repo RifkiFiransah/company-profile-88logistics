@@ -49,7 +49,7 @@ const JOBS: Job[] = [
   {
     status: "Segera",
     title: "Admin Gudang (PIC)",
-    dept: "Distribusi",
+    dept: "Distribusi Penyaluran",
     location: "Kuningan",
     type: "Full Time",
     desc: "Mengelola administrasi stok, dokumen pengiriman, dan koordinasi dengan tim operasional.",
@@ -104,9 +104,9 @@ export function Careers() {
           {JOBS.map((job, i) => (
             <Reveal key={job.title} delay={i * 120} className={i === 2 ? "md:col-span-2" : ""}>
               <article className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-xl hover:shadow-primary/10">
-                <span className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-accent transition-transform duration-500 group-hover:scale-y-100" />
+                {/* <span className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-accent transition-transform duration-500 group-hover:scale-y-100" /> */}
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/12 px-3 py-1 text-[0.65rem] font-extrabold uppercase tracking-widest text-accent">
-                  <span className="h-1.5 w-1.5 animate-shimmer rounded-full bg-accent" />
+                  {/* <span className="h-1.5 w-1.5 animate-shimmer rounded-full bg-accent" /> */}
                   {job.status}
                 </span>
                 <h3 className="mt-3 text-lg font-extrabold uppercase text-brand">{job.title}</h3>

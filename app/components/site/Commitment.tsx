@@ -74,13 +74,15 @@ export function Commitment() {
             <Reveal key={i} delay={i * 120}>
               <TiltCard>
                 <div
-                  className="group flex flex-col h-full rounded-2xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-brand/10"
+                  className="group flex flex-col h-full rounded-2xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-brand/10 "
                   style={{ transform: "translateZ(30px)" }}
                 >
                   <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
                     <item.icon className="h-6 w-6" />
                   </div>
-                  <h4 className="mb-3 font-bold text-lg text-brand">{item.title}</h4>
+                  <h4 className="mb-3 font-bold text-lg text-brand group-hover:text-accent transition-colors">
+                    {item.title}
+                  </h4>
                   <p className="text-sm leading-relaxed text-muted-foreground grow">{item.desc}</p>
                 </div>
               </TiltCard>
