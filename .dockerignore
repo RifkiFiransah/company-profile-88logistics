@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.git
+plan
+docs
+npm-debug.log*
+Dockerfile-copy
+nginx-copy.conf

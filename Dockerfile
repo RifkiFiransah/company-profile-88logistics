@@ -9,7 +9,9 @@ RUN npm install
 
 COPY . .
 
-RUN npm run build
+RUN npm run build && \
+    find /app/out -name '__next.*' -exec rm -rf {} + && \
+    find /app/out -type d -empty -delete
 
 
 # Stage 2: Nginx
