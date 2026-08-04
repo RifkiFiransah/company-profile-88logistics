@@ -52,7 +52,7 @@ export function Features() {
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-primary/8 text-primary transition-all duration-500 group-hover:bg-accent group-hover:text-accent-foreground">
                   <item.icon className="h-5.5 w-5.5" />
                 </span>
-                <h3 className="mt-5 text-base font-extrabold text-primary group-hover:text-accent-foreground transition-colors">
+                <h3 className="mt-5 text-base font-extrabold text-primary group-hover:text-accent transition-colors">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>

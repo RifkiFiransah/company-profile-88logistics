@@ -71,7 +71,7 @@ export function Services() {
   return (
     <section
       id="layanan"
-      className="relative isolate overflow-hidden bg-white pb-24 pt-32 md:pb-32 md:pt-40"
+      className="relative isolate overflow-hidden bg-white pb-24 pt-32 md:pb-32 md:pt-20"
     >
       <span className="pointer-events-none absolute right-[-10%] top-10 h-80 w-80 animate-drift rounded-full bg-accent/10 blur-3xl" />
       <GeometricBackground variant="section" className="opacity-40" />
